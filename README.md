@@ -16,3 +16,5 @@ koblet server.js og app.js sammen og fikk den til å lytte til porten.
 "app.listen()"
 
 Deretter .env med databaseinfoen
+
+h
