@@ -16,5 +16,8 @@ koblet server.js og app.js sammen og fikk den til å lytte til porten.
 "app.listen()"
 
 Deretter .env med databaseinfoen
+Koble det inn i database.js
 
-h
+deretter laget jeg modellene(bookings og room.js og koblet de sammen in index.js inne i models mappen)
+
+3.ZOD
