@@ -1,17 +1,16 @@
 import { room } from "../models/index.js";
 import roomValidator from "../validators/roomValidator.js";
 
-export async function getRooms(req, res) {
+export async function getRooms(req, res, next) {
   try {
     const rooms = await room.findAll();
     return res.json(rooms);
   } catch (error) {
-    res.status(500).json({ error: "Internal Server Error" });
-    console.error(error);
+    next(error);
   }
 }
 
-export async function createRoom(req, res) {
+export async function createRoom(req, res, next) {
   try {
     const result = roomValidator.safeParse(req.body);
     if (!result.success) {
@@ -20,12 +19,11 @@ export async function createRoom(req, res) {
     const newRoom = await room.create(result.data);
     return res.status(201).json(newRoom);
   } catch (error) {
-    res.status(500).json({ error: "Internal Server Error" });
-    console.error(error);
+    next(error);
   }
 }
 
-export async function getRoomId(req, res) {
+export async function getRoomId(req, res, next) {
   try {
     const { id } = req.params;
     const roomById = await room.findByPk(id);
@@ -34,12 +32,11 @@ export async function getRoomId(req, res) {
     }
     return res.json(roomById);
   } catch (error) {
-    res.status(500).json({ error: "Internal Server Error" });
-    console.error(error);
+    next(error);
   }
 }
 
-export async function updateRoom(req, res) {
+export async function updateRoom(req, res, next) {
   try {
     const { id } = req.params;
     const result = roomValidator.safeParse(req.body);
@@ -53,12 +50,11 @@ export async function updateRoom(req, res) {
     const updatedRoom = await room.findByPk(id);
     return res.json(updatedRoom);
   } catch (error) {
-    res.status(500).json({ error: "Internal Server Error" });
-    console.error(error);
+    next(error);
   }
 }
 
-export async function deleteRoom(req, res) {
+export async function deleteRoom(req, res, next) {
   try {
     const { id } = req.params;
     const deletedRoom = await room.destroy({ where: { id } });
@@ -67,7 +63,6 @@ export async function deleteRoom(req, res) {
     }
     return res.status(204).send();
   } catch (error) {
-    res.status(500).json({ error: "Internal Server Error" });
-    console.error(error);
+    next(error);
   }
 }
